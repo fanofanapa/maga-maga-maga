@@ -1,6 +1,11 @@
 import pandas as pd
 from pathlib import Path
 import json
+import sqlite3
+
+
+RANDOM_STATE = 1337
+
 
 def check_schema(schema, df):
     errors = []
@@ -72,6 +77,75 @@ def main():
         pd.testing.assert_series_equal(df[col], restored[col], rtol=1e-9, atol=1e-9)
     print('Сверка значений выбранных полей после восстановления из parquet пройдена')
 
+    #==================== JSONL
+
+    jsonl_path = processed_dir_path / 'sample.jsonl'
+
+    sample_df = df.sample(1000, random_state=RANDOM_STATE)
+    try:
+        sample_df.to_json(
+            path_or_buf=jsonl_path,
+            orient='records',
+            lines=True,
+            force_ascii=True
+        )
+    except Exception as e:
+        raise RuntimeError("[ERROR] JSONL не сохранен") from e
+    
+    print('JSONL сохранен')
+
+    with open(jsonl_path, "r", encoding='utf-8') as jsonl_df:
+        line_n = 1
+        sample_df_cols = set(sample_df.columns)
+        for line in jsonl_df:
+            line_obj = json.loads(line)
+            if set(line_obj.keys()) != sample_df_cols:
+                raise ValueError(f"Строка {line_n}: ключи отличаются между датафреймом и jsonl семплом ")
+            line_n += 1
+        print('JSONL ключи проверены')
+
+        if (line_n - 1) != len(sample_df):
+            raise ValueError(f"Расхождение по кол-ву строк: jsonl: {line_n - 1}; sample_df: {len(sample_df)}")
+        print('JSONL размер проверен') 
+
+    #==================== SQLite
+
+    db_path = processed_dir_path / 'sample.sqlite'
+
+    conn = sqlite3.connect(db_path)
+    try:
+        sample_df.to_sql(
+            name='observations',
+            con=conn,
+            if_exists='replace',
+            index=False
+        )
+
+        cursor = conn.execute(
+            """
+            SELECT cut, COUNT(price) as count, SUM(price) as sum, AVG(price) as mean
+                FROM observations
+                GROUP BY cut
+                ORDER BY cut
+            """
+            )
+        
+        sqlite_agg = pd.DataFrame(
+            cursor.fetchall(),
+            columns=['cut', 'count', 'sum', 'mean']
+        ).set_index('cut')
+        sample_df_agg = aggregate(sample_df)
+        pd.testing.assert_frame_equal(
+            sqlite_agg,
+            sample_df_agg,
+            rtol=1e-9,
+            atol=1e-9
+        )
+        print('SQLite агрегат совпал с pandas на sample выборке')
+        print(sqlite_agg)
+
+    finally:
+        conn.close()
 
 
 if __name__ == '__main__':
