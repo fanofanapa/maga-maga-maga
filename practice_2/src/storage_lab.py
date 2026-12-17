@@ -5,6 +5,7 @@ import sqlite3
 
 
 RANDOM_STATE = 1337
+CHUNKSIZE = 50_000
 
 
 def check_schema(schema, df):
@@ -23,7 +24,36 @@ def check_schema(schema, df):
 
 def aggregate(df):
     return df.groupby('cut', dropna=False)['price'].agg(['count', 'sum', 'mean']).sort_index()
-    
+
+def get_dtypes(schema):
+    return {v['name']:v['type'] for _, v in schema['columns'].items()}
+
+def aggregate_from_chunks(dataset_path, chunksize, schema):
+    totals = {}
+    for chunk in pd.read_csv(
+        dataset_path, sep=',', encoding='utf-8', encoding_errors='strict',
+        keep_default_na=False, na_values=schema['missing_values'],
+        dtype=get_dtypes(schema), chunksize=chunksize):
+
+        groupped = chunk.groupby('cut', dropna=False)['price'].agg(['count', 'sum'])
+        for row in groupped.itertuples():
+            totals.setdefault(row.Index, [0,0,0])
+            totals[row.Index][0] += row.count
+            totals[row.Index][1] += row.sum
+
+    for k, v in totals.items():
+        count = v[0]
+        summ = v[1]
+        mean = summ / count if count > 0 else float('nan')
+        v[2] = mean
+
+        # print(f"{k:<10} {count:>6} {summ:>10} {mean:>10.2f}")
+
+    totals_df = pd.DataFrame.from_dict(totals, orient='index', columns=['count', 'sum', 'mean'])
+    totals_df.index.name = 'cut'
+    totals_df = totals_df.sort_index()
+
+    return totals_df
 
 def main():
     base_dir = Path(__file__).resolve().parent.parent
@@ -35,7 +65,7 @@ def main():
         schema = json.load(schema_raw)
     print('JSON схема датасета импортирована')
 
-    schemas_cols = {v['name']:v['type'] for _, v in schema['columns'].items()}
+    schemas_cols = get_dtypes(schema)
 
     df = pd.read_csv(
         dataset_path, sep=',', encoding='utf-8', encoding_errors='strict',
@@ -142,11 +172,19 @@ def main():
             atol=1e-9
         )
         print('SQLite агрегат совпал с pandas на sample выборке')
+        print('\n======== aggregate ========')
         print(sqlite_agg)
+        print('===========================\n')
 
     finally:
         conn.close()
 
+
+    #==================== chuncking & duckdb over parquet
+    
+    agg_from_chunks = aggregate_from_chunks(dataset_path, CHUNKSIZE, schema)
+    pd.testing.assert_frame_equal(agg_from_chunks, aggregate(df), rtol=1e-9, atol=1e-9)
+    print('Сверка агрегатов пройдена')
 
 if __name__ == '__main__':
     main()
