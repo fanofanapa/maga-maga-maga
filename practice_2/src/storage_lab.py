@@ -2,6 +2,7 @@ import pandas as pd
 from pathlib import Path
 import json
 import sqlite3
+import duckdb
 
 
 RANDOM_STATE = 1337
@@ -23,7 +24,7 @@ def check_schema(schema, df):
     if errors: raise ValueError("Датасет не прошел проверку:\n" + "\n".join(errors))
 
 def aggregate(df):
-    return df.groupby('cut', dropna=False)['price'].agg(['count', 'sum', 'mean']).sort_index()
+    return df.groupby(df['cut'].fillna('<MISSING>'))['price'].agg(['count', 'sum', 'mean']).sort_index()
 
 def get_dtypes(schema):
     return {v['name']:v['type'] for _, v in schema['columns'].items()}
@@ -35,7 +36,7 @@ def aggregate_from_chunks(dataset_path, chunksize, schema):
         keep_default_na=False, na_values=schema['missing_values'],
         dtype=get_dtypes(schema), chunksize=chunksize):
 
-        groupped = chunk.groupby('cut', dropna=False)['price'].agg(['count', 'sum'])
+        groupped = chunk.groupby(chunk['cut'].fillna('<MISSING>'))['price'].agg(['count', 'sum'])
         for row in groupped.itertuples():
             totals.setdefault(row.Index, [0,0,0])
             totals[row.Index][0] += row.count
@@ -54,6 +55,22 @@ def aggregate_from_chunks(dataset_path, chunksize, schema):
     totals_df = totals_df.sort_index()
 
     return totals_df
+
+def aggregate_duckdb_vs_parquet(parquet_path, original_df):
+    conn = duckdb.connect()
+    try:
+        conn.execute("SET threads=1")
+        q = """
+            SELECT COALESCE(cut, '<MISSING>') AS cut, COUNT(price) as count, CAST(SUM(price) AS BIGINT) as sum, AVG(price) as mean
+                FROM read_parquet(?)
+                GROUP BY cut
+                ORDER BY cut
+            """
+        duckdb_df = conn.execute(q, [str(parquet_path)]).df().set_index('cut')
+        pd.testing.assert_frame_equal(duckdb_df, aggregate(original_df), atol=1e-9, rtol=1e-9)
+    finally:
+        conn.close()
+
 
 def main():
     base_dir = Path(__file__).resolve().parent.parent
@@ -171,8 +188,8 @@ def main():
             rtol=1e-9,
             atol=1e-9
         )
-        print('SQLite агрегат совпал с pandas на sample выборке')
-        print('\n======== aggregate ========')
+        print('SQLite агрегат совпал с pandas на sample выборке 1000 строк:')
+        print('\n======== sqlite sample (1000 rows) ========')
         print(sqlite_agg)
         print('===========================\n')
 
@@ -180,11 +197,16 @@ def main():
         conn.close()
 
 
-    #==================== chuncking & duckdb over parquet
-    
+    #==================== chuncking & sqlite
+    print('SQLite VS original DataFrame')
     agg_from_chunks = aggregate_from_chunks(dataset_path, CHUNKSIZE, schema)
     pd.testing.assert_frame_equal(agg_from_chunks, aggregate(df), rtol=1e-9, atol=1e-9)
-    print('Сверка агрегатов пройдена')
+    print('\tСверка агрегатов пройдена')
+
+    #==================== DuckDB over parquet
+    print('DuckDB + parquet VS original DF')
+    aggregate_duckdb_vs_parquet(pf_source_path, df)
+    print('\tСверка аггрегатов пройдена')
 
 if __name__ == '__main__':
     main()
