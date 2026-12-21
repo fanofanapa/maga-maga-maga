@@ -8,6 +8,10 @@ import duckdb
 RANDOM_STATE = 1337
 CHUNKSIZE = 50_000
 
+SMALL_BENCH_SIZE_STRINGS = 100_000
+MEDIUM_BENCH_SIZE_STRINGS = 500_000
+LARGE_BENCH_SIZE_STRINGS = 1_000_000
+
 
 def check_schema(schema, df):
     errors = []
@@ -70,6 +74,28 @@ def aggregate_duckdb_vs_parquet(parquet_path, original_df):
         pd.testing.assert_frame_equal(duckdb_df, aggregate(original_df), atol=1e-9, rtol=1e-9)
     finally:
         conn.close()
+
+
+def generate_benchmark_csv(source_path, benchmark_dir_path, target_lenth):
+    target_path = benchmark_dir_path / f"copy_for_benchmark_{str(target_lenth)}.csv"
+    with (open(target_path, mode='w', encoding='utf-8', newline='') as bench,
+        open(source_path, mode='r', encoding='utf-8', newline='') as source):
+        header = source.readline()
+        bench.writelines(header)
+
+        source_body_lines = source.readlines()
+        source_len = len(source_body_lines)
+
+        if not source_body_lines[-1].endswith('\n'):
+            source_body_lines[source_len - 1] += '\n'
+
+        written = 0
+        while written < target_lenth:
+            to_write = source_body_lines[:target_lenth - written]
+            bench.writelines(to_write)
+            written += len(to_write)
+
+    print(f"Нагрузочный csv экземпляр на {target_lenth} строк готов")
 
 
 def main():
@@ -207,6 +233,21 @@ def main():
     print('DuckDB + parquet VS original DF')
     aggregate_duckdb_vs_parquet(pf_source_path, df)
     print('\tСверка аггрегатов пройдена')
+
+
+    #==================== Benchmark
+    benchmark_dir_path = base_dir / 'data' / 'benchmark'
+    benchmark_dir_path.mkdir(parents=True, exist_ok=True)
+    
+    generate_benchmark_csv(dataset_path, benchmark_dir_path, SMALL_BENCH_SIZE_STRINGS)
+    generate_benchmark_csv(dataset_path, benchmark_dir_path, MEDIUM_BENCH_SIZE_STRINGS)
+    generate_benchmark_csv(dataset_path, benchmark_dir_path, LARGE_BENCH_SIZE_STRINGS)
+
+        
+
+
+
+
 
 if __name__ == '__main__':
     main()

@@ -2,3 +2,5 @@
 *playground*
 *.docx
 source_materials/
+**/data/benchmark/*.csv
+**/data/benchmark/*.parquet
