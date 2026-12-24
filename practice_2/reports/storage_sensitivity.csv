@@ -1,0 +1,28 @@
+rows,mode,repeat,seconds,file_bytes,memory_value,memory_method,status
+500000,csv_chunked_25k,1,0.4189258000001246,29583961,2462806,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_25k,2,0.4451509000000442,29583961,2462806,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_25k,3,0.43056179999985034,29583961,2462806,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_50k,1,0.391240999999809,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_50k,2,0.3817269999999553,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_50k,3,0.3916730999999345,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_100k,1,0.3526194000000942,29583961,9841319,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_100k,2,0.347953100000268,29583961,9841319,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_100k,3,0.3553036000002976,29583961,9841319,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_full_all_cols,1,0.1887071000001015,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_all_cols,1,0.37886710000020685,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_all_cols,1,0.0345551999998861,5598389,,not_measured,ok
+500000,csv_full_all_cols,2,0.19813870000007228,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_all_cols,2,0.38152020000006814,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_all_cols,2,0.03276240000013786,5598389,,not_measured,ok
+500000,csv_full_all_cols,3,0.1957471999999143,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_all_cols,3,0.37790979999999763,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_all_cols,3,0.03263860000015484,5598389,,not_measured,ok
+500000,csv_full_selected_cols,1,0.19300169999996797,29583961,11144614,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_selected_cols,1,0.24515010000004622,29583961,1115318,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_selected_cols,1,0.03495340000017677,5598389,,not_measured,ok
+500000,csv_full_selected_cols,2,0.19786030000022947,29583961,11144614,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_selected_cols,2,0.29979539999976623,29583961,1115318,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_selected_cols,2,0.03566430000000764,5598389,,not_measured,ok
+500000,csv_full_selected_cols,3,0.23897230000011405,29583961,11144614,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_selected_cols,3,0.23463070000025255,29583961,1115318,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb_selected_cols,3,0.031695700000000215,5598389,,not_measured,ok

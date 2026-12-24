@@ -1,0 +1,37 @@
+rows,mode,repeat,seconds,file_bytes,memory_value,memory_method,status
+100000,convert_to_parquet,1,0.09076469999990877,1331948,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_full_pandas,1,0.04660580000017944,5915868,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_chunked_pandas,1,0.08088279999992665,5915868,4920586,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,parquet_duckdb,1,0.03622379999978875,1331948,,not_measured,ok
+100000,convert_to_parquet,2,0.09355469999991328,1331948,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_full_pandas,2,0.05094150000013542,5915868,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_chunked_pandas,2,0.08028939999985596,5915868,4920586,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,parquet_duckdb,2,0.034943699999985256,1331948,,not_measured,ok
+100000,convert_to_parquet,3,0.09377210000002378,1331948,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_full_pandas,3,0.050592800000231364,5915868,9840376,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,csv_chunked_pandas,3,0.0811839000002692,5915868,4920586,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+100000,parquet_duckdb,3,0.03664890000027299,1331948,,not_measured,ok
+500000,convert_to_parquet,1,0.3688057000003937,5598389,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_full_pandas,1,0.19219980000025316,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_pandas,1,0.40068780000001425,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb,1,0.040981900000133464,5598389,,not_measured,ok
+500000,convert_to_parquet,2,0.3870845000001282,5598389,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_full_pandas,2,0.19802470000013273,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_pandas,2,0.3958666000003177,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb,2,0.03848599999992075,5598389,,not_measured,ok
+500000,convert_to_parquet,3,0.36190150000038557,5598389,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_full_pandas,3,0.19324390000019775,29583961,49200964,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,csv_chunked_pandas,3,0.3875874999998814,29583961,4920863,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+500000,parquet_duckdb,3,0.039603299999726005,5598389,,not_measured,ok
+1000000,convert_to_parquet,1,0.7179488000001584,10939473,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_full_pandas,1,0.36812519999966753,59186383,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_chunked_pandas,1,0.7686561000000438,59186383,4920881,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,parquet_duckdb,1,0.04841249999981301,10939473,,not_measured,ok
+1000000,convert_to_parquet,2,0.7534588000003168,10939473,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_full_pandas,2,0.3823538000001463,59186383,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_chunked_pandas,2,0.7776881999998295,59186383,4920881,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,parquet_duckdb,2,0.043277499999931024,10939473,,not_measured,ok
+1000000,convert_to_parquet,3,0.6958042999999634,10939473,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_full_pandas,3,0.36685069999975894,59186383,98403360,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,csv_chunked_pandas,3,0.7776761000000079,59186383,4920881,"оценка памяти DataFrame (memory_usage deep=True), не пик процесса",ok
+1000000,parquet_duckdb,3,0.04327910000029078,10939473,,not_measured,ok
