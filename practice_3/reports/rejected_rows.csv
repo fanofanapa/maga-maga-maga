@@ -1,0 +1,176 @@
+row_id,rule,reason
+2208,invalid_dimension,размеры камня физически бессмыслены
+2315,invalid_dimension,размеры камня физически бессмыслены
+4792,invalid_dimension,размеры камня физически бессмыслены
+5472,invalid_dimension,размеры камня физически бессмыслены
+10168,invalid_dimension,размеры камня физически бессмыслены
+11183,invalid_dimension,размеры камня физически бессмыслены
+11964,invalid_dimension,размеры камня физически бессмыслены
+13602,invalid_dimension,размеры камня физически бессмыслены
+15952,invalid_dimension,размеры камня физически бессмыслены
+24395,invalid_dimension,размеры камня физически бессмыслены
+24521,invalid_dimension,размеры камня физически бессмыслены
+26124,invalid_dimension,размеры камня физически бессмыслены
+26244,invalid_dimension,размеры камня физически бессмыслены
+27113,invalid_dimension,размеры камня физически бессмыслены
+27430,invalid_dimension,размеры камня физически бессмыслены
+27504,invalid_dimension,размеры камня физически бессмыслены
+27740,invalid_dimension,размеры камня физически бессмыслены
+49557,invalid_dimension,размеры камня физически бессмыслены
+49558,invalid_dimension,размеры камня физически бессмыслены
+51507,invalid_dimension,размеры камня физически бессмыслены
+4519,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+6342,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+14636,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+20695,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+21655,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+24068,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+34283,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+48411,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+49190,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+49906,invalid_depth_formula,расхождение depth с формулой 100*2*z/(x+y) > 20 п.п.
+1006,exact_duplicate,прямой дубликат
+1007,exact_duplicate,прямой дубликат
+1008,exact_duplicate,прямой дубликат
+1009,exact_duplicate,прямой дубликат
+2026,exact_duplicate,прямой дубликат
+2184,exact_duplicate,прямой дубликат
+2821,exact_duplicate,прямой дубликат
+3157,exact_duplicate,прямой дубликат
+3705,exact_duplicate,прямой дубликат
+3982,exact_duplicate,прямой дубликат
+4387,exact_duplicate,прямой дубликат
+4494,exact_duplicate,прямой дубликат
+4521,exact_duplicate,прямой дубликат
+5176,exact_duplicate,прямой дубликат
+5666,exact_duplicate,прямой дубликат
+6338,exact_duplicate,прямой дубликат
+7712,exact_duplicate,прямой дубликат
+7745,exact_duplicate,прямой дубликат
+8332,exact_duplicate,прямой дубликат
+8602,exact_duplicate,прямой дубликат
+9197,exact_duplicate,прямой дубликат
+9594,exact_duplicate,прямой дубликат
+10181,exact_duplicate,прямой дубликат
+10364,exact_duplicate,прямой дубликат
+10473,exact_duplicate,прямой дубликат
+11010,exact_duplicate,прямой дубликат
+11244,exact_duplicate,прямой дубликат
+11316,exact_duplicate,прямой дубликат
+12267,exact_duplicate,прямой дубликат
+12294,exact_duplicate,прямой дубликат
+12645,exact_duplicate,прямой дубликат
+13861,exact_duplicate,прямой дубликат
+14003,exact_duplicate,прямой дубликат
+14923,exact_duplicate,прямой дубликат
+15013,exact_duplicate,прямой дубликат
+15318,exact_duplicate,прямой дубликат
+15456,exact_duplicate,прямой дубликат
+16270,exact_duplicate,прямой дубликат
+17139,exact_duplicate,прямой дубликат
+17556,exact_duplicate,прямой дубликат
+18690,exact_duplicate,прямой дубликат
+19677,exact_duplicate,прямой дубликат
+20630,exact_duplicate,прямой дубликат
+21048,exact_duplicate,прямой дубликат
+21603,exact_duplicate,прямой дубликат
+21784,exact_duplicate,прямой дубликат
+22147,exact_duplicate,прямой дубликат
+22149,exact_duplicate,прямой дубликат
+22376,exact_duplicate,прямой дубликат
+22393,exact_duplicate,прямой дубликат
+22810,exact_duplicate,прямой дубликат
+22853,exact_duplicate,прямой дубликат
+23330,exact_duplicate,прямой дубликат
+23736,exact_duplicate,прямой дубликат
+23980,exact_duplicate,прямой дубликат
+24162,exact_duplicate,прямой дубликат
+24864,exact_duplicate,прямой дубликат
+25340,exact_duplicate,прямой дубликат
+25943,exact_duplicate,прямой дубликат
+26072,exact_duplicate,прямой дубликат
+26416,exact_duplicate,прямой дубликат
+26555,exact_duplicate,прямой дубликат
+26609,exact_duplicate,прямой дубликат
+27028,exact_duplicate,прямой дубликат
+27048,exact_duplicate,прямой дубликат
+27517,exact_duplicate,прямой дубликат
+27519,exact_duplicate,прямой дубликат
+27765,exact_duplicate,прямой дубликат
+28081,exact_duplicate,прямой дубликат
+28117,exact_duplicate,прямой дубликат
+28326,exact_duplicate,прямой дубликат
+28342,exact_duplicate,прямой дубликат
+28594,exact_duplicate,прямой дубликат
+29030,exact_duplicate,прямой дубликат
+29509,exact_duplicate,прямой дубликат
+29592,exact_duplicate,прямой дубликат
+29658,exact_duplicate,прямой дубликат
+29803,exact_duplicate,прямой дубликат
+30164,exact_duplicate,прямой дубликат
+30393,exact_duplicate,прямой дубликат
+30514,exact_duplicate,прямой дубликат
+30578,exact_duplicate,прямой дубликат
+30669,exact_duplicate,прямой дубликат
+30886,exact_duplicate,прямой дубликат
+31254,exact_duplicate,прямой дубликат
+31325,exact_duplicate,прямой дубликат
+31628,exact_duplicate,прямой дубликат
+31630,exact_duplicate,прямой дубликат
+32251,exact_duplicate,прямой дубликат
+32652,exact_duplicate,прямой дубликат
+33035,exact_duplicate,прямой дубликат
+33382,exact_duplicate,прямой дубликат
+33424,exact_duplicate,прямой дубликат
+33809,exact_duplicate,прямой дубликат
+34065,exact_duplicate,прямой дубликат
+34160,exact_duplicate,прямой дубликат
+34181,exact_duplicate,прямой дубликат
+34423,exact_duplicate,прямой дубликат
+34531,exact_duplicate,прямой дубликат
+34664,exact_duplicate,прямой дубликат
+35450,exact_duplicate,прямой дубликат
+35570,exact_duplicate,прямой дубликат
+36448,exact_duplicate,прямой дубликат
+36480,exact_duplicate,прямой дубликат
+36548,exact_duplicate,прямой дубликат
+36653,exact_duplicate,прямой дубликат
+36867,exact_duplicate,прямой дубликат
+37176,exact_duplicate,прямой дубликат
+37378,exact_duplicate,прямой дубликат
+37498,exact_duplicate,прямой дубликат
+37499,exact_duplicate,прямой дубликат
+37745,exact_duplicate,прямой дубликат
+37998,exact_duplicate,прямой дубликат
+38391,exact_duplicate,прямой дубликат
+38508,exact_duplicate,прямой дубликат
+38574,exact_duplicate,прямой дубликат
+38637,exact_duplicate,прямой дубликат
+38730,exact_duplicate,прямой дубликат
+38868,exact_duplicate,прямой дубликат
+38924,exact_duplicate,прямой дубликат
+39059,exact_duplicate,прямой дубликат
+39130,exact_duplicate,прямой дубликат
+39236,exact_duplicate,прямой дубликат
+39361,exact_duplicate,прямой дубликат
+39444,exact_duplicate,прямой дубликат
+39513,exact_duplicate,прямой дубликат
+40097,exact_duplicate,прямой дубликат
+40465,exact_duplicate,прямой дубликат
+41125,exact_duplicate,прямой дубликат
+41677,exact_duplicate,прямой дубликат
+41799,exact_duplicate,прямой дубликат
+42112,exact_duplicate,прямой дубликат
+42984,exact_duplicate,прямой дубликат
+43262,exact_duplicate,прямой дубликат
+43426,exact_duplicate,прямой дубликат
+43501,exact_duplicate,прямой дубликат
+43571,exact_duplicate,прямой дубликат
+46569,exact_duplicate,прямой дубликат
+46649,exact_duplicate,прямой дубликат
+47070,exact_duplicate,прямой дубликат
+47297,exact_duplicate,прямой дубликат
+47970,exact_duplicate,прямой дубликат
+49327,exact_duplicate,прямой дубликат
+50080,exact_duplicate,прямой дубликат
+52862,exact_duplicate,прямой дубликат

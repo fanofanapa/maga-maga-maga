@@ -1,0 +1,68 @@
+{
+  "source_csv_path": "data/raw/diamonds.csv",
+  "source_csv_sha256": "fc2f171cc18eae2138d01dcca7179db3bb30ff047dceae4467a056d52133810a",
+  "source_parquet_path": "data/processed/source.parquet",
+  "source_parquet_sha256": "f189470d69b2cbc8125653f5a502996e232d92b64b8552537a68012dbcc61103",
+  "prepared_date": "2026-12-24",
+  "method": "GroupShuffleSplit 70/15/15",
+  "seed": 1337,
+  "group_rule": "уникальная комбинация 9 входных признаков (groupby(..., sort=True).ngroup())",
+  "row_counts": {
+    "initial": 53940,
+    "rejected_total": 175,
+    "rejected_by_rule": {
+      "invalid_dimension": 20,
+      "invalid_depth_formula": 10,
+      "exact_duplicate": 145
+    },
+    "clean": 53765,
+    "unique_feature_groups": 53566,
+    "multi_price_feature_groups": 198,
+    "train": 37631,
+    "val": 8065,
+    "test": 8069
+  },
+  "roles": {
+    "row_id": "row_id",
+    "group_id": "group_id",
+    "target": "price",
+    "features": [
+      "carat",
+      "cut",
+      "color",
+      "clarity",
+      "depth",
+      "table",
+      "x",
+      "y",
+      "z"
+    ],
+    "excluded_from_features": [
+      "row_id",
+      "group_id",
+      "price"
+    ]
+  },
+  "files": {
+    "train": "data/processed/train.parquet",
+    "val": "data/processed/val.parquet",
+    "test": "data/processed/test.parquet"
+  },
+  "part_row_id_sha256": {
+    "train": "834017b7f2e6273834b06a04cb799904115360d2f61c87a6d4196af54a2afcef",
+    "val": "7279a8383628b69ae5387161c9535d706867642cad98ec15579eccc0639be0ae",
+    "test": "8e277b6df01dd54fae54e40a5ce4627df48fdd787a83eb12fd168343ac482d7c"
+  },
+  "part_file_sha256": {
+    "train": "7eb38d06d6107939fc48b085aed7289e199847a96d34c561a9e44abcacb272bb",
+    "val": "5c507ea78618ca9e613eda33d4b03f447d86d49f4a46c8c053d4291349cea529",
+    "test": "9cff2ee9dced9e0b4ab61d4fe8675f9b91c5a74f022ef98a4d82c0f9b5d3b47c"
+  },
+  "checks": {
+    "row_id_unique_in_each_part": true,
+    "target_not_null_in_each_part": true,
+    "row_id_disjoint": true,
+    "group_id_disjoint": true,
+    "row_id_union_matches_clean_df": true
+  }
+}
